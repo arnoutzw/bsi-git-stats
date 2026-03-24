@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<title>BSI Git Stats</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg-body: #09090b; --bg-primary: #18181b; --bg-secondary: #27272a;
+  --bg-hover: #3f3f46; --text-primary: #f4f4f5; --text-secondary: #d4d4d8;
+  --text-muted: #71717a; --accent: #f59e0b; --accent-hover: #fbbf24;
+  --border: #3f3f46; --border-light: #27272a;
+}
+[data-theme="light"] {
+  --bg-body: #ffffff; --bg-primary: #ffffff; --bg-secondary: #f8f9fb;
+  --bg-hover: #e8eaf0; --text-primary: #081249; --text-secondary: #2b2a3e;
+  --text-muted: #555570; --accent: #10069f; --accent-hover: #1297e4;
+  --border: #e2e5f0; --border-light: #e8eaf0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-body); color: var(--text-primary); }
+code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-body); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+
+/* Layout */
+.sidebar { position: fixed; top: 0; left: 0; width: 220px; height: 100vh; background: var(--bg-primary); border-right: 1px solid var(--border-light); padding: 20px 12px; overflow-y: auto; z-index: 50; display: flex; flex-direction: column; }
+.main-content { margin-left: 220px; padding: 28px 32px; max-width: 1280px; }
+@media (max-width: 900px) { .sidebar { width: 100%; height: auto; position: relative; } .main-content { margin-left: 0; padding: 16px; } }
+
+/* Nav */
+.nav-link { color: var(--text-muted); transition: color 0.15s; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 6px; font-size: 13px; }
+.nav-link:hover { color: var(--text-primary); background: var(--bg-secondary); }
+.nav-link.active { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.section { display: none; }
+.section.active { display: block; }
+
+/* Badges */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+.badge-amber { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.badge-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.badge-green { background: rgba(34,197,94,0.15); color: #4ade80; }
+.badge-zinc { background: rgba(161,161,170,0.12); color: #a1a1aa; }
+.badge-purple { background: rgba(168,85,247,0.15); color: #c084fc; }
+[data-theme="light"] .badge-amber { background: rgba(245,158,11,0.12); color: #b45309; }
+[data-theme="light"] .badge-blue { background: rgba(16,6,159,0.1); color: #10069f; }
+
+/* Cards */
+.stat-card { background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: 10px; padding: 20px; }
+.stat-value { font-size: 30px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--accent); line-height: 1; }
+.stat-label { font-size: 12px; color: var(--text-muted); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+
+/* Chart card */
+.chart-card { background: var(--bg-primary); border: 1px solid var(--border-light); border-radius: 10px; padding: 20px; }
+.chart-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 9px 12px; background: var(--bg-secondary); color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { color: var(--accent); }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); vertical-align: middle; }
+tr:hover td { background: var(--bg-secondary); }
+
+/* Toggle buttons */
+.toggle-btn { padding: 3px 10px; border-radius: 5px; font-size: 11px; font-family: 'JetBrains Mono', monospace; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text-muted); transition: all 0.15s; }
+.toggle-btn:hover, .toggle-btn.active { background: rgba(245,158,11,0.12); color: var(--accent); border-color: var(--accent); }
+
+/* Search */
+.search-input { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; color: var(--text-primary); font-size: 13px; font-family: 'JetBrains Mono', monospace; outline: none; transition: border-color 0.15s; }
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text-muted); }
+
+/* Releases */
+.release-item { padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+.release-item:last-child { border-bottom: none; }
+
+/* Drop zone */
+#drop-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 60px 40px; text-align: center; transition: all 0.2s; cursor: pointer; }
+#drop-zone.drag-over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#file-input { display: none; }
+
+/* Progress bar */
+.prog-bar { height: 6px; border-radius: 3px; background: var(--bg-secondary); overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.4s; }
+
+/* Scroll sentinel */
+.scroll-top-btn { position: fixed; bottom: 24px; right: 24px; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+.scroll-top-btn:hover { background: var(--accent-hover); }
+</style>
+</head>
+<body>
+
+<!-- Load overlay (when no stats.json) -->
+<div id="load-screen" style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg-body);">
+  <div style="max-width:480px;width:100%;padding:0 24px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px;">
+      <div style="width:40px;height:40px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i data-lucide="git-branch" style="width:20px;height:20px;color:#09090b;"></i>
+      </div>
+      <div>
+        <div class="mono" style="font-weight:800;font-size:18px;">BSI Git Stats</div>
+        <div style="font-size:12px;color:var(--text-muted);">Repository activity dashboard</div>
+      </div>
+    </div>
+    <div id="drop-zone" onclick="document.getElementById('file-input').click()">
+      <i data-lucide="upload-cloud" style="width:40px;height:40px;color:var(--text-muted);margin-bottom:12px;"></i>
+      <p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">Drop stats.json here</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">or click to select file</p>
+      <p style="font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">Generated by: scripts/collect-git-stats.sh --output stats.json</p>
+    </div>
+    <input type="file" id="file-input" accept=".json,application/json">
+    <p id="load-error" style="color:#f87171;font-size:12px;margin-top:12px;text-align:center;display:none;"></p>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" style="display:none;">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;padding:0 2px;">
+    <div style="width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <i data-lucide="git-branch" style="width:16px;height:16px;color:#09090b;"></i>
+    </div>
+    <div>
+      <div class="mono" style="font-weight:700;font-size:13px;">BSI Git Stats</div>
+      <div style="font-size:10px;color:var(--text-muted);" id="sidebar-version"></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:1px;flex:1;" id="nav">
+    <a class="nav-link active" onclick="showSection('overview',this)">
+      <i data-lucide="layout-dashboard" style="width:14px;height:14px;"></i> Overview</a>
+    <a class="nav-link" onclick="showSection('activity',this)">
+      <i data-lucide="activity" style="width:14px;height:14px;"></i> Activity</a>
+    <a class="nav-link" onclick="showSection('repos',this)">
+      <i data-lucide="folder-git-2" style="width:14px;height:14px;"></i> Repositories</a>
+    <a class="nav-link" onclick="showSection('languages',this)">
+      <i data-lucide="code-2" style="width:14px;height:14px;"></i> Languages</a>
+    <a class="nav-link" onclick="showSection('releases',this)">
+      <i data-lucide="tag" style="width:14px;height:14px;"></i> Releases</a>
+  </div>
+
+  <div style="padding-top:12px;border-top:1px solid var(--border-light);display:flex;flex-direction:column;gap:4px;">
+    <button onclick="toggleTheme()" class="nav-link" style="width:100%;background:none;text-align:left;">
+      <i data-lucide="sun-moon" style="width:14px;height:14px;"></i> Toggle theme</button>
+    <button onclick="document.getElementById('file-input2').click()" class="nav-link" style="width:100%;background:none;text-align:left;">
+      <i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> Load new JSON</button>
+    <input type="file" id="file-input2" accept=".json,application/json" style="display:none;">
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="main-content">
+
+<!-- OVERVIEW -->
+<div class="section active" id="section-overview">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:8px;">
+    <div>
+      <h1 style="font-size:22px;font-weight:800;margin-bottom:3px;">Overview</h1>
+      <p style="font-size:13px;color:var(--text-muted);" id="overview-subtitle">Loading...</p>
+    </div>
+    <span class="mono badge badge-zinc" id="generated-badge"></span>
+  </div>
+
+  <!-- Stat cards -->
+  <div id="stat-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:24px;"></div>
+
+  <!-- Charts row -->
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:24px;">
+    <div class="chart-card">
+      <div class="chart-title">
+        <span>Commit Activity</span>
+        <div style="display:flex;gap:4px;">
+          <button class="toggle-btn active" id="btn-monthly" onclick="setActivityView('monthly')">Monthly</button>
+          <button class="toggle-btn" id="btn-weekly" onclick="setActivityView('weekly')">Weekly</button>
+          <button class="toggle-btn" id="btn-daily" onclick="setActivityView('daily')">Daily</button>
+        </div>
+      </div>
+      <canvas id="chart-activity" height="120"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title"><span>Languages</span></div>
+      <canvas id="chart-langs-overview" height="180"></canvas>
+    </div>
+  </div>
+
+  <!-- Hour + DOW charts -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;">
+    <div class="chart-card">
+      <div class="chart-title"><span>Commits by Hour of Day</span></div>
+      <canvas id="chart-hour" height="120"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title"><span>Commits by Day of Week</span></div>
+      <canvas id="chart-dow" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- Top repos table (top 10) -->
+  <div class="chart-card">
+    <div class="chart-title"><span>Top Repositories</span></div>
+    <div style="overflow-x:auto;">
+      <table id="top-repos-table">
+        <thead><tr>
+          <th>Repository</th>
+          <th>Commits</th>
+          <th>LOC</th>
+          <th>Files</th>
+          <th>Last Commit</th>
+          <th>Top Language</th>
+        </tr></thead>
+        <tbody id="top-repos-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY -->
+<div class="section" id="section-activity">
+  <h1 style="font-size:22px;font-weight:800;margin-bottom:6px;">Activity</h1>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Commit history over time across all repositories.</p>
+
+  <div class="chart-card" style="margin-bottom:14px;">
+    <div class="chart-title">
+      <span>Commit Timeline</span>
+      <div style="display:flex;gap:4px;">
+        <button class="toggle-btn active" id="btn-monthly2" onclick="setActivityView2('monthly')">Monthly</button>
+        <button class="toggle-btn" id="btn-weekly2" onclick="setActivityView2('weekly')">Weekly</button>
+        <button class="toggle-btn" id="btn-daily2" onclick="setActivityView2('daily')">Daily</button>
+      </div>
+    </div>
+    <canvas id="chart-activity2" height="120"></canvas>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="chart-card">
+      <div class="chart-title"><span>Hour Distribution</span></div>
+      <canvas id="chart-hour2" height="150"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title"><span>Day of Week Distribution</span></div>
+      <canvas id="chart-dow2" height="150"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- REPOSITORIES -->
+<div class="section" id="section-repos">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+    <div>
+      <h1 style="font-size:22px;font-weight:800;margin-bottom:3px;">Repositories</h1>
+      <p style="font-size:13px;color:var(--text-muted);" id="repos-count-label"></p>
+    </div>
+    <input class="search-input" id="repo-search" placeholder="Filter repos..." oninput="filterRepos()" style="width:220px;">
+  </div>
+  <div class="chart-card" style="padding:0;overflow:hidden;">
+    <div style="overflow-x:auto;">
+      <table id="repos-table">
+        <thead><tr>
+          <th onclick="sortRepos('name')">Repository <span id="sort-name"></span></th>
+          <th onclick="sortRepos('commits')">Commits <span id="sort-commits">↓</span></th>
+          <th onclick="sortRepos('linesOfCode')">LOC <span id="sort-linesOfCode"></span></th>
+          <th onclick="sortRepos('filesTracked')">Files <span id="sort-filesTracked"></span></th>
+          <th onclick="sortRepos('totalAdditions')">+Lines <span id="sort-totalAdditions"></span></th>
+          <th onclick="sortRepos('totalDeletions')">-Lines <span id="sort-totalDeletions"></span></th>
+          <th onclick="sortRepos('lastCommit')">Last Commit <span id="sort-lastCommit"></span></th>
+          <th>Branch</th>
+          <th>Top Language</th>
+        </tr></thead>
+        <tbody id="repos-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- LANGUAGES -->
+<div class="section" id="section-languages">
+  <h1 style="font-size:22px;font-weight:800;margin-bottom:6px;">Languages</h1>
+  <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px;">Lines of code by file extension across all repositories.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+    <div class="chart-card">
+      <div class="chart-title"><span>Distribution</span></div>
+      <canvas id="chart-langs-detail" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title"><span>Top Languages</span></div>
+      <canvas id="chart-langs-bar" height="200"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-card" style="padding:0;overflow:hidden;">
+    <table id="langs-table">
+      <thead><tr>
+        <th>Extension</th>
+        <th>Lines of Code</th>
+        <th>Share</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="langs-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- RELEASES -->
+<div class="section" id="section-releases">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+    <div>
+      <h1 style="font-size:22px;font-weight:800;margin-bottom:3px;">Releases</h1>
+      <p style="font-size:13px;color:var(--text-muted);" id="releases-count-label"></p>
+    </div>
+    <input class="search-input" id="release-search" placeholder="Filter releases..." oninput="filterReleases()" style="width:220px;">
+  </div>
+  <div class="chart-card" style="margin-bottom:14px;">
+    <div class="chart-title"><span>Release Frequency</span></div>
+    <canvas id="chart-releases" height="100"></canvas>
+  </div>
+  <div id="releases-list"></div>
+</div>
+
+</div><!-- /main-content -->
+</div><!-- /dashboard -->
+
+<button class="scroll-top-btn" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i data-lucide="chevron-up" style="width:18px;height:18px;color:#09090b;"></i>
+</button>
+
+<script>
+'use strict';
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let STATS = null;
+let reposData = [];
+let repoSortKey = 'commits';
+let repoSortDir = -1;
+let activityView = 'monthly';
+let activityView2 = 'monthly';
+let charts = {};
+
+// ─── Boot ─────────────────────────────────────────────────────────────────────
+(async function boot() {
+  lucide.createIcons();
+
+  // Wire up file inputs
+  document.getElementById('file-input').addEventListener('change', e => loadFile(e.target.files[0]));
+  document.getElementById('file-input2').addEventListener('change', e => loadFile(e.target.files[0]));
+
+  // Drop zone
+  const dz = document.getElementById('drop-zone');
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag-over'); loadFile(e.dataTransfer.files[0]); });
+
+  // Scroll to top btn
+  document.querySelector('.main-content') && document.addEventListener('scroll', () => {
+    document.getElementById('scroll-top-btn').style.display = window.scrollY > 300 ? 'flex' : 'none';
+  });
+
+  // Try to auto-load stats.json from same origin
+  try {
+    const res = await fetch('./stats.json');
+    if (res.ok) {
+      const json = await res.json();
+      initDashboard(json);
+    } else {
+      // Not found — show load screen
+    }
+  } catch(e) {
+    // Fetch failed (CORS, network, missing) — show load screen
+  }
+})();
+
+// ─── File loader ─────────────────────────────────────────────────────────────
+function loadFile(file) {
+  if (!file) return;
+  if (!file.name.endsWith('.json')) { showError('Please select a .json file'); return; }
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      initDashboard(JSON.parse(e.target.result));
+    } catch(err) {
+      showError('Invalid JSON: ' + err.message);
+    }
+  };
+  r.readAsText(file);
+}
+
+function showError(msg) {
+  const el = document.getElementById('load-error');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+function initDashboard(stats) {
+  STATS = stats;
+  reposData = [...(stats.repos || [])];
+
+  document.getElementById('load-screen').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+
+  // Sidebar version
+  const ver = stats.manifestVersion ? 'v' + stats.manifestVersion : '';
+  const date = stats.manifestDate ? ' · ' + stats.manifestDate : '';
+  document.getElementById('sidebar-version').textContent = ver + date || 'no manifest';
+
+  // Generated badge
+  if (stats.generated) {
+    const d = new Date(stats.generated);
+    document.getElementById('generated-badge').textContent = 'Generated ' + d.toLocaleString();
+  }
+
+  // Overview subtitle
+  const t = stats.totals || {};
+  const fc = t.firstCommit ? new Date(t.firstCommit).toLocaleDateString('en-GB', {month:'short',year:'numeric'}) : '';
+  const lc = t.lastCommit ? new Date(t.lastCommit).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '';
+  document.getElementById('overview-subtitle').textContent =
+    (fc && lc ? fc + ' — ' + lc + ' · ' : '') +
+    (t.repos || 0) + ' repos · ' + fmtNum(t.commits || 0) + ' commits · ' + fmtLoc(t.linesOfCode || 0) + ' LOC';
+
+  renderStatCards();
+  renderTopRepos();
+  renderReposTable();
+  renderLanguages();
+  renderReleases();
+  renderCharts();
+
+  document.getElementById('repos-count-label').textContent = reposData.length + ' repositories';
+  document.getElementById('releases-count-label').textContent = (stats.releases || []).length + ' release entries';
+
+  lucide.createIcons();
+}
+
+// ─── Formatting ───────────────────────────────────────────────────────────────
+function fmtNum(n) { return n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n); }
+function fmtLoc(n) { return n >= 1e6 ? (n/1e6).toFixed(2)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n); }
+function fmtDate(iso) {
+  if (!iso) return '—';
+  try { const d = new Date(iso); return d.toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}); }
+  catch(e) { return iso.slice(0,10); }
+}
+function relDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso), now = Date.now(), diff = now - d.getTime();
+  if (diff < 86400000) return 'today';
+  if (diff < 172800000) return 'yesterday';
+  if (diff < 604800000) return Math.floor(diff/86400000) + 'd ago';
+  if (diff < 2592000000) return Math.floor(diff/604800000) + 'w ago';
+  if (diff < 31536000000) return Math.floor(diff/2592000000) + 'mo ago';
+  return Math.floor(diff/31536000000) + 'y ago';
+}
+function topLang(repo) {
+  const l = repo.languages || {};
+  const keys = Object.keys(l).sort((a,b) => l[b]-l[a]);
+  return keys[0] || '—';
+}
+
+// ─── Stat cards ───────────────────────────────────────────────────────────────
+function renderStatCards() {
+  const t = STATS.totals || {};
+  const releases = (STATS.releases || []).length;
+  const cards = [
+    { label: 'Repositories', value: t.repos || 0, icon: 'folder-git-2' },
+    { label: 'Total Commits', value: fmtNum(t.commits || 0), icon: 'git-commit' },
+    { label: 'Lines of Code', value: fmtLoc(t.linesOfCode || 0), icon: 'code-2', sub: fmtNum(t.filesTracked||0) + ' files' },
+    { label: 'Total Additions', value: '+' + fmtLoc(t.totalAdditions||0), icon: 'plus', sub: '−' + fmtLoc(t.totalDeletions||0) + ' deletions' },
+    { label: 'Release Entries', value: releases, icon: 'tag' },
+    { label: 'Manifest', value: STATS.manifestVersion ? 'v' + STATS.manifestVersion : '—', icon: 'package', sub: STATS.manifestDate || '' },
+  ];
+  document.getElementById('stat-cards').innerHTML = cards.map(c => `
+    <div class="stat-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <i data-lucide="${c.icon}" style="width:14px;height:14px;color:var(--text-muted);"></i>
+        <span class="stat-label">${c.label}</span>
+      </div>
+      <div class="stat-value">${c.value}</div>
+      ${c.sub ? `<div class="stat-sub">${c.sub}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ─── Top repos table ──────────────────────────────────────────────────────────
+function renderTopRepos() {
+  const top = [...reposData].sort((a,b) => b.commits - a.commits).slice(0, 10);
+  document.getElementById('top-repos-body').innerHTML = top.map(r => {
+    const lang = topLang(r);
+    const gh = r.github ? `<a href="https://github.com/${r.github}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">${r.name}</a>` : `<span>${r.name}</span>`;
+    return `<tr>
+      <td>${gh}</td>
+      <td class="mono">${fmtNum(r.commits)}</td>
+      <td class="mono">${fmtLoc(r.linesOfCode||0)}</td>
+      <td class="mono">${fmtNum(r.filesTracked||0)}</td>
+      <td><span class="mono" style="color:var(--text-muted);">${relDate(r.lastCommit)}</span></td>
+      <td>${lang !== '—' ? `<span class="badge badge-blue">${lang}</span>` : '—'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── Repos table (full) ───────────────────────────────────────────────────────
+let repoSearchTerm = '';
+function filterRepos() {
+  repoSearchTerm = document.getElementById('repo-search').value.toLowerCase();
+  renderReposTable();
+}
+function sortRepos(key) {
+  if (repoSortKey === key) { repoSortDir *= -1; }
+  else { repoSortKey = key; repoSortDir = -1; }
+  // Clear all indicators
+  ['name','commits','linesOfCode','filesTracked','totalAdditions','totalDeletions','lastCommit'].forEach(k => {
+    const el = document.getElementById('sort-'+k);
+    if (el) el.textContent = '';
+  });
+  const ind = document.getElementById('sort-'+key);
+  if (ind) ind.textContent = repoSortDir === -1 ? '↓' : '↑';
+  renderReposTable();
+}
+function renderReposTable() {
+  let data = reposData.filter(r => !repoSearchTerm || r.name.toLowerCase().includes(repoSearchTerm));
+  data.sort((a,b) => {
+    let av = a[repoSortKey] ?? '', bv = b[repoSortKey] ?? '';
+    if (typeof av === 'string') return repoSortDir * av.localeCompare(bv);
+    return repoSortDir * (av - bv);
+  });
+  document.getElementById('repos-body').innerHTML = data.map(r => {
+    const lang = topLang(r);
+    const gh = r.github ? `<a href="https://github.com/${r.github}" target="_blank" rel="noopener" style="color:var(--accent);">${r.name}</a>` : r.name;
+    return `<tr>
+      <td style="font-weight:600;">${gh}</td>
+      <td class="mono">${fmtNum(r.commits)}</td>
+      <td class="mono">${fmtLoc(r.linesOfCode||0)}</td>
+      <td class="mono">${fmtNum(r.filesTracked||0)}</td>
+      <td class="mono" style="color:#4ade80;">+${fmtLoc(r.totalAdditions||0)}</td>
+      <td class="mono" style="color:#f87171;">−${fmtLoc(r.totalDeletions||0)}</td>
+      <td><span class="mono" style="font-size:12px;color:var(--text-muted);" title="${fmtDate(r.lastCommit)}">${relDate(r.lastCommit)}</span></td>
+      <td><span class="badge badge-zinc">${r.branch||'main'}</span></td>
+      <td>${lang !== '—' ? `<span class="badge badge-blue">${lang}</span>` : '—'}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:24px;">No repositories match</td></tr>`;
+}
+
+// ─── Languages ────────────────────────────────────────────────────────────────
+function renderLanguages() {
+  const langs = STATS.languages || {};
+  const totalLoc = Object.values(langs).reduce((s,v) => s+v, 0);
+  const sorted = Object.entries(langs).sort((a,b) => b[1]-a[1]);
+
+  document.getElementById('langs-body').innerHTML = sorted.map(([ext, loc]) => {
+    const pct = totalLoc ? ((loc/totalLoc)*100).toFixed(1) : 0;
+    return `<tr>
+      <td class="mono" style="font-weight:600;">.${ext}</td>
+      <td class="mono">${fmtLoc(loc)}</td>
+      <td style="width:160px;">
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;"></div></div>
+      </td>
+      <td class="mono" style="color:var(--text-muted);text-align:right;">${pct}%</td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── Releases ─────────────────────────────────────────────────────────────────
+let releaseSearchTerm = '';
+function filterReleases() {
+  releaseSearchTerm = document.getElementById('release-search').value.toLowerCase();
+  renderReleases();
+}
+function renderReleases() {
+  const all = (STATS.releases || []).filter(r =>
+    !releaseSearchTerm ||
+    (r.description||'').toLowerCase().includes(releaseSearchTerm) ||
+    (r.repo||'').toLowerCase().includes(releaseSearchTerm) ||
+    (r.commit||'').toLowerCase().includes(releaseSearchTerm)
+  );
+  document.getElementById('releases-count-label').textContent = all.length + ' / ' + (STATS.releases||[]).length + ' entries';
+
+  // Group by date
+  const byDate = {};
+  all.forEach(r => {
+    if (!byDate[r.date]) byDate[r.date] = [];
+    byDate[r.date].push(r);
+  });
+
+  const dates = Object.keys(byDate).sort().reverse();
+  document.getElementById('releases-list').innerHTML = dates.map(date => `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span class="mono" style="font-size:12px;color:var(--accent);font-weight:700;">${date}</span>
+        ${byDate[date][0].version ? `<span class="badge badge-amber">v${byDate[date][0].version}</span>` : ''}
+        <div style="flex:1;height:1px;background:var(--border-light);"></div>
+        <span class="badge badge-zinc">${byDate[date].length} change${byDate[date].length!==1?'s':''}</span>
+      </div>
+      <div class="chart-card" style="padding:12px 16px;">
+        ${byDate[date].map(r => `
+          <div class="release-item">
+            <div style="display:flex;align-items:baseline;gap-x:10px;flex-wrap:wrap;gap:4px 10px;">
+              ${r.repo ? `<span class="badge badge-blue" style="font-size:10px;">${r.repo}</span>` : ''}
+              <span class="mono" style="font-size:11px;color:var(--text-muted);">${r.commit.slice(0,7)}</span>
+              <span style="font-size:13px;color:var(--text-primary);">${escHtml(r.description)}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('') || `<div style="text-align:center;color:var(--text-muted);padding:40px;">No releases match your filter</div>`;
+}
+
+function escHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── Charts ───────────────────────────────────────────────────────────────────
+const CHART_COLORS = {
+  primary: '#f59e0b',
+  grid: 'rgba(63,63,70,0.4)',
+  gridLight: 'rgba(63,63,70,0.2)',
+  text: '#71717a',
+};
+const PALETTE = ['#f59e0b','#3b82f6','#22c55e','#8b5cf6','#ef4444','#06b6d4','#ec4899','#f97316','#a3e635','#e879f9'];
+
+function chartDefaults() {
+  return {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181b', borderColor: '#3f3f46', borderWidth: 1, titleColor: '#f4f4f5', bodyColor: '#a1a1aa', padding: 10 } },
+    scales: {
+      x: { grid: { color: CHART_COLORS.gridLight }, ticks: { color: CHART_COLORS.text, font: { family: "'JetBrains Mono'", size: 11 } } },
+      y: { grid: { color: CHART_COLORS.gridLight }, ticks: { color: CHART_COLORS.text, font: { family: "'JetBrains Mono'", size: 11 } } }
+    }
+  };
+}
+
+function mkBar(id, labels, data, label='Commits', color=CHART_COLORS.primary) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return null;
+  if (charts[id]) charts[id].destroy();
+  const cfg = chartDefaults();
+  charts[id] = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ label, data, backgroundColor: color + '99', borderColor: color, borderWidth: 1, borderRadius: 3 }] },
+    options: cfg
+  });
+  return charts[id];
+}
+
+function mkDoughnut(id, labels, data) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return null;
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: PALETTE, borderColor: '#18181b', borderWidth: 2 }] },
+    options: {
+      responsive: true, maintainAspectRatio: true, cutout: '62%',
+      plugins: { legend: { display: true, position: 'right', labels: { color: '#a1a1aa', font: { family: "'JetBrains Mono'", size: 11 }, boxWidth: 12, padding: 8 } }, tooltip: { backgroundColor: '#18181b', borderColor: '#3f3f46', borderWidth: 1, titleColor: '#f4f4f5', bodyColor: '#a1a1aa', padding: 10 } }
+    }
+  });
+  return charts[id];
+}
+
+function getActivityData(view) {
+  const act = STATS.activity || {};
+  let raw;
+  if (view === 'daily') raw = act.commitsByDate || {};
+  else if (view === 'weekly') raw = act.commitsByWeek || {};
+  else raw = act.commitsByMonth || {};
+  const keys = Object.keys(raw).sort();
+  // For daily, only show last 90 days
+  if (view === 'daily') { const last = keys.slice(-90); return { labels: last, data: last.map(k => raw[k]) }; }
+  return { labels: keys, data: keys.map(k => raw[k]) };
+}
+
+function renderActivityChart(canvasId, view, btnIds) {
+  const { labels, data } = getActivityData(view);
+  // Format labels
+  const fmt = labels.map(l => {
+    if (view === 'monthly') return l; // YYYY-MM
+    if (view === 'weekly') return l.replace(/^(\d{4})-/, "'$1 "); // YYYY-Www
+    return l.slice(5); // MM-DD for daily
+  });
+  mkBar(canvasId, fmt, data);
+  btnIds.forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', v === view);
+  });
+}
+
+function setActivityView(v) {
+  activityView = v;
+  renderActivityChart('chart-activity', v, [['btn-monthly','monthly'],['btn-weekly','weekly'],['btn-daily','daily']]);
+}
+function setActivityView2(v) {
+  activityView2 = v;
+  renderActivityChart('chart-activity2', v, [['btn-monthly2','monthly'],['btn-weekly2','weekly'],['btn-daily2','daily']]);
+}
+
+function renderCharts() {
+  const act = STATS.activity || {};
+
+  // Activity (overview + activity sections)
+  renderActivityChart('chart-activity', 'monthly', [['btn-monthly','monthly'],['btn-weekly','weekly'],['btn-daily','daily']]);
+  renderActivityChart('chart-activity2', 'monthly', [['btn-monthly2','monthly'],['btn-weekly2','weekly'],['btn-daily2','daily']]);
+
+  // Hour distribution
+  const hourLabels = Array.from({length:24}, (_,i) => i+'h');
+  const hourData = hourLabels.map((_,i) => (act.commitsByHour||{})[String(i)] || 0);
+  mkBar('chart-hour', hourLabels, hourData, 'Commits', '#3b82f6');
+  mkBar('chart-hour2', hourLabels, hourData, 'Commits', '#3b82f6');
+
+  // DOW
+  const dowOrder = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const dowShort = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dowData = dowOrder.map(d => (act.commitsByDayOfWeek||{})[d] || 0);
+  mkBar('chart-dow', dowShort, dowData, 'Commits', '#8b5cf6');
+  mkBar('chart-dow2', dowShort, dowData, 'Commits', '#8b5cf6');
+
+  // Languages doughnut
+  const langs = STATS.languages || {};
+  const sortedLangs = Object.entries(langs).sort((a,b) => b[1]-a[1]);
+  const topN = 8;
+  const topLangs = sortedLangs.slice(0, topN);
+  const otherLoc = sortedLangs.slice(topN).reduce((s,[,v]) => s+v, 0);
+  const langLabels = topLangs.map(([k]) => '.'+k);
+  const langData = topLangs.map(([,v]) => v);
+  if (otherLoc > 0) { langLabels.push('other'); langData.push(otherLoc); }
+  mkDoughnut('chart-langs-overview', langLabels, langData);
+  mkDoughnut('chart-langs-detail', langLabels, langData);
+
+  // Languages bar (top 15)
+  const top15 = sortedLangs.slice(0, 15);
+  mkBar('chart-langs-bar', top15.map(([k]) => '.'+k), top15.map(([,v]) => v), 'LOC', '#22c55e');
+
+  // Releases chart
+  const releases = STATS.releases || [];
+  const relByMonth = {};
+  releases.forEach(r => {
+    const m = (r.date||'').slice(0,7);
+    if (m) relByMonth[m] = (relByMonth[m]||0) + 1;
+  });
+  const relKeys = Object.keys(relByMonth).sort();
+  mkBar('chart-releases', relKeys, relKeys.map(k => relByMonth[k]), 'Changes', '#f59e0b');
+}
+
+// ─── Navigation ───────────────────────────────────────────────────────────────
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+  // Resize charts that may have rendered while hidden
+  requestAnimationFrame(() => Object.values(charts).forEach(c => c && c.resize && c.resize()));
+}
+
+// ─── Theme ────────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  // Update chart grid colors
+  CHART_COLORS.grid = isDark ? 'rgba(226,229,240,0.3)' : 'rgba(63,63,70,0.4)';
+  CHART_COLORS.gridLight = isDark ? 'rgba(226,229,240,0.15)' : 'rgba(63,63,70,0.2)';
+  CHART_COLORS.text = isDark ? '#555570' : '#71717a';
+  if (STATS) renderCharts();
+}
+</script>
+</body>
+</html>

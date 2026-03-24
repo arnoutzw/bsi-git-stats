@@ -1,0 +1,2213 @@
+{
+  "generated": "2026-03-24T05:28:20.474178+00:00",
+  "manifestVersion": "1.2.35",
+  "manifestDate": "2026-03-24",
+  "totals": {
+    "repos": 33,
+    "commits": 2618,
+    "linesOfCode": 261018,
+    "filesTracked": 861,
+    "totalAdditions": 1391560,
+    "totalDeletions": 287321,
+    "firstCommit": "2026-01-31T16:04:02+01:00",
+    "lastCommit": "2026-03-24T03:54:11+01:00"
+  },
+  "repos": [
+    {
+      "name": "home",
+      "github": "arnoutzw/home",
+      "branch": "main",
+      "commits": 804,
+      "linesOfCode": 23851,
+      "filesTracked": 94,
+      "firstCommit": "2026-01-31T16:04:02+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 113405,
+      "totalDeletions": 64967,
+      "languages": {
+        "html": 11473,
+        "svg": 4351,
+        "js": 3488,
+        "json": 2790,
+        "xml": 401,
+        "d2": 398,
+        "typ": 393,
+        "md": 293,
+        "rules": 155,
+        "other": 70,
+        "sh": 33,
+        "txt": 6
+      },
+      "commitsByDate": {
+        "2026-01-31": 10,
+        "2026-02-01": 104,
+        "2026-02-05": 28,
+        "2026-02-06": 88,
+        "2026-02-07": 73,
+        "2026-02-08": 41,
+        "2026-02-09": 20,
+        "2026-02-13": 35,
+        "2026-02-14": 32,
+        "2026-02-15": 58,
+        "2026-02-16": 32,
+        "2026-02-17": 8,
+        "2026-02-18": 7,
+        "2026-02-19": 1,
+        "2026-02-21": 1,
+        "2026-02-22": 90,
+        "2026-02-23": 8,
+        "2026-02-24": 31,
+        "2026-02-25": 10,
+        "2026-02-26": 8,
+        "2026-02-27": 2,
+        "2026-03-12": 6,
+        "2026-03-13": 2,
+        "2026-03-14": 21,
+        "2026-03-15": 15,
+        "2026-03-16": 3,
+        "2026-03-17": 11,
+        "2026-03-18": 4,
+        "2026-03-19": 2,
+        "2026-03-20": 2,
+        "2026-03-22": 46,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "scrum-app",
+      "github": "arnoutzw/scrum-app",
+      "branch": "main",
+      "commits": 242,
+      "linesOfCode": 13106,
+      "filesTracked": 20,
+      "firstCommit": "2026-02-08T17:52:15+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 48393,
+      "totalDeletions": 15741,
+      "languages": {
+        "html": 9004,
+        "md": 2192,
+        "svg": 646,
+        "d2": 450,
+        "typ": 392,
+        "js": 286,
+        "csv": 114,
+        "json": 22
+      },
+      "commitsByDate": {
+        "2026-02-08": 23,
+        "2026-02-09": 18,
+        "2026-02-12": 11,
+        "2026-02-13": 14,
+        "2026-02-14": 4,
+        "2026-02-15": 3,
+        "2026-02-16": 36,
+        "2026-02-17": 41,
+        "2026-02-22": 28,
+        "2026-02-23": 14,
+        "2026-02-24": 5,
+        "2026-02-25": 3,
+        "2026-02-26": 2,
+        "2026-02-27": 2,
+        "2026-03-12": 22,
+        "2026-03-13": 2,
+        "2026-03-14": 6,
+        "2026-03-17": 1,
+        "2026-03-18": 1,
+        "2026-03-19": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "req-management",
+      "github": "arnoutzw/req-management",
+      "branch": "main",
+      "commits": 211,
+      "linesOfCode": 9510,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-09T07:42:56+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 42639,
+      "totalDeletions": 15615,
+      "languages": {
+        "html": 7520,
+        "svg": 740,
+        "d2": 448,
+        "typ": 399,
+        "js": 251,
+        "csv": 152
+      },
+      "commitsByDate": {
+        "2026-02-09": 4,
+        "2026-02-13": 9,
+        "2026-02-15": 9,
+        "2026-02-16": 11,
+        "2026-02-17": 59,
+        "2026-02-18": 49,
+        "2026-02-19": 2,
+        "2026-02-22": 16,
+        "2026-02-23": 17,
+        "2026-02-24": 4,
+        "2026-02-25": 4,
+        "2026-02-26": 4,
+        "2026-02-27": 2,
+        "2026-03-12": 3,
+        "2026-03-13": 6,
+        "2026-03-14": 6,
+        "2026-03-19": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "erp-app",
+      "github": "arnoutzw/erp-app",
+      "branch": "main",
+      "commits": 205,
+      "linesOfCode": 11658,
+      "filesTracked": 23,
+      "firstCommit": "2026-02-09T07:05:22+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 52767,
+      "totalDeletions": 11502,
+      "languages": {
+        "html": 7913,
+        "json": 1376,
+        "svg": 974,
+        "typ": 502,
+        "d2": 437,
+        "js": 251,
+        "csv": 205
+      },
+      "commitsByDate": {
+        "2026-02-09": 8,
+        "2026-02-13": 23,
+        "2026-02-14": 1,
+        "2026-02-15": 2,
+        "2026-02-16": 58,
+        "2026-02-17": 17,
+        "2026-02-22": 15,
+        "2026-02-23": 28,
+        "2026-02-24": 7,
+        "2026-02-25": 4,
+        "2026-02-26": 10,
+        "2026-02-27": 2,
+        "2026-03-12": 6,
+        "2026-03-13": 2,
+        "2026-03-14": 3,
+        "2026-03-17": 3,
+        "2026-03-18": 10,
+        "2026-03-19": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "alm-app",
+      "github": "arnoutzw/alm-app",
+      "branch": "main",
+      "commits": 156,
+      "linesOfCode": 7578,
+      "filesTracked": 13,
+      "firstCommit": "2026-02-09T07:36:16+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 31216,
+      "totalDeletions": 7385,
+      "languages": {
+        "html": 5970,
+        "svg": 503,
+        "d2": 479,
+        "typ": 375,
+        "js": 251
+      },
+      "commitsByDate": {
+        "2026-02-09": 10,
+        "2026-02-13": 20,
+        "2026-02-14": 8,
+        "2026-02-15": 2,
+        "2026-02-16": 8,
+        "2026-02-17": 33,
+        "2026-02-22": 12,
+        "2026-02-23": 37,
+        "2026-02-24": 6,
+        "2026-02-27": 2,
+        "2026-03-11": 1,
+        "2026-03-12": 13,
+        "2026-03-13": 4,
+        "2026-03-14": 2,
+        "2026-03-19": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "shop",
+      "github": "arnoutzw/shop",
+      "branch": "main",
+      "commits": 94,
+      "linesOfCode": 7807,
+      "filesTracked": 15,
+      "firstCommit": "2026-03-14T08:10:59+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 31592,
+      "totalDeletions": 1549,
+      "languages": {
+        "html": 5815,
+        "svg": 655,
+        "d2": 486,
+        "typ": 425,
+        "md": 307,
+        "js": 109,
+        "other": 10
+      },
+      "commitsByDate": {
+        "2026-03-14": 31,
+        "2026-03-15": 24,
+        "2026-03-16": 7,
+        "2026-03-17": 9,
+        "2026-03-18": 1,
+        "2026-03-19": 3,
+        "2026-03-20": 5,
+        "2026-03-22": 8,
+        "2026-03-23": 5,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "bsi-devops",
+      "github": "arnoutzw/bsi-devops",
+      "branch": "main",
+      "commits": 86,
+      "linesOfCode": 35534,
+      "filesTracked": 153,
+      "firstCommit": "2026-02-26T10:39:31+01:00",
+      "lastCommit": "2026-03-24T03:54:11+01:00",
+      "totalAdditions": 306835,
+      "totalDeletions": 26756,
+      "languages": {
+        "d2": 15120,
+        "typ": 8449,
+        "md": 3829,
+        "svg": 3424,
+        "js": 2846,
+        "html": 981,
+        "sh": 739,
+        "json": 139,
+        "other": 7
+      },
+      "commitsByDate": {
+        "2026-02-26": 1,
+        "2026-02-27": 1,
+        "2026-03-12": 1,
+        "2026-03-18": 13,
+        "2026-03-19": 5,
+        "2026-03-20": 3,
+        "2026-03-21": 4,
+        "2026-03-22": 40,
+        "2026-03-23": 17,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "bambu-viewer",
+      "github": "arnoutzw/bambu-viewer",
+      "branch": "main",
+      "commits": 69,
+      "linesOfCode": 28869,
+      "filesTracked": 30,
+      "firstCommit": "2026-02-14T20:15:55+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 47346,
+      "totalDeletions": 1761,
+      "languages": {
+        "dxf": 20526,
+        "html": 5851,
+        "svg": 622,
+        "md": 510,
+        "stl": 463,
+        "d2": 397,
+        "typ": 371,
+        "js": 83,
+        "json": 45,
+        "other": 1
+      },
+      "commitsByDate": {
+        "2026-02-14": 6,
+        "2026-02-15": 17,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-03-14": 1,
+        "2026-03-15": 22,
+        "2026-03-17": 2,
+        "2026-03-22": 12,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "suspension-viz-app",
+      "github": "arnoutzw/suspension-viz-app",
+      "branch": "main",
+      "commits": 67,
+      "linesOfCode": 4977,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-08T09:19:47+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 27270,
+      "totalDeletions": 5934,
+      "languages": {
+        "html": 3355,
+        "svg": 559,
+        "d2": 539,
+        "typ": 346,
+        "md": 113,
+        "js": 45,
+        "json": 20
+      },
+      "commitsByDate": {
+        "2026-02-08": 2,
+        "2026-02-10": 11,
+        "2026-02-11": 2,
+        "2026-02-14": 3,
+        "2026-02-18": 10,
+        "2026-02-22": 20,
+        "2026-02-24": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-22": 12,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "filaments-inventory",
+      "github": "arnoutzw/filaments-inventory",
+      "branch": "main",
+      "commits": 61,
+      "linesOfCode": 3018,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-07T15:44:52+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 19281,
+      "totalDeletions": 4605,
+      "languages": {
+        "html": 1742,
+        "svg": 488,
+        "d2": 414,
+        "typ": 285,
+        "js": 36,
+        "md": 34,
+        "json": 19
+      },
+      "commitsByDate": {
+        "2026-02-07": 3,
+        "2026-02-08": 11,
+        "2026-02-14": 13,
+        "2026-02-16": 14,
+        "2026-02-22": 2,
+        "2026-02-23": 1,
+        "2026-02-24": 3,
+        "2026-02-25": 2,
+        "2026-03-17": 5,
+        "2026-03-22": 2,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "py-lab-app",
+      "github": "arnoutzw/py-lab-app",
+      "branch": "main",
+      "commits": 54,
+      "linesOfCode": 4964,
+      "filesTracked": 21,
+      "firstCommit": "2026-02-08T23:28:26+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 24271,
+      "totalDeletions": 1590,
+      "languages": {
+        "html": 2088,
+        "svg": 997,
+        "whl": 646,
+        "d2": 408,
+        "typ": 374,
+        "js": 334,
+        "md": 117
+      },
+      "commitsByDate": {
+        "2026-02-08": 2,
+        "2026-02-09": 19,
+        "2026-02-10": 4,
+        "2026-02-13": 3,
+        "2026-02-14": 9,
+        "2026-02-22": 3,
+        "2026-02-23": 1,
+        "2026-02-25": 1,
+        "2026-03-15": 10,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "forgeboard",
+      "github": "arnoutzw/forgeboard",
+      "branch": "main",
+      "commits": 48,
+      "linesOfCode": 6807,
+      "filesTracked": 12,
+      "firstCommit": "2026-02-24T06:28:30+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 27250,
+      "totalDeletions": 887,
+      "languages": {
+        "html": 5345,
+        "svg": 513,
+        "d2": 494,
+        "typ": 453,
+        "md": 2
+      },
+      "commitsByDate": {
+        "2026-02-24": 24,
+        "2026-02-25": 5,
+        "2026-02-26": 7,
+        "2026-02-27": 2,
+        "2026-03-12": 3,
+        "2026-03-13": 2,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "Notes_App",
+      "github": "arnoutzw/Notes_App",
+      "branch": "main",
+      "commits": 47,
+      "linesOfCode": 4477,
+      "filesTracked": 15,
+      "firstCommit": "2026-02-09T05:14:05Z",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 30718,
+      "totalDeletions": 1406,
+      "languages": {
+        "html": 2714,
+        "svg": 982,
+        "d2": 382,
+        "typ": 358,
+        "md": 41
+      },
+      "commitsByDate": {
+        "2026-02-09": 11,
+        "2026-02-13": 9,
+        "2026-02-16": 6,
+        "2026-02-17": 5,
+        "2026-02-22": 2,
+        "2026-02-24": 4,
+        "2026-02-25": 2,
+        "2026-02-27": 2,
+        "2026-03-18": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "control-tuner-app",
+      "github": "arnoutzw/control-tuner-app",
+      "branch": "main",
+      "commits": 44,
+      "linesOfCode": 3312,
+      "filesTracked": 10,
+      "firstCommit": "2026-02-07T12:56:44+01:00",
+      "lastCommit": "2026-03-23T10:43:32+01:00",
+      "totalAdditions": 16810,
+      "totalDeletions": 963,
+      "languages": {
+        "html": 2369,
+        "d2": 430,
+        "typ": 348,
+        "md": 112,
+        "js": 36,
+        "json": 17
+      },
+      "commitsByDate": {
+        "2026-02-07": 3,
+        "2026-02-08": 3,
+        "2026-02-11": 23,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-22": 5,
+        "2026-03-23": 4
+      }
+    },
+    {
+      "name": "gear_calculator",
+      "github": "arnoutzw/gear_calculator",
+      "branch": "main",
+      "commits": 40,
+      "linesOfCode": 3464,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-07T20:17:22+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 21975,
+      "totalDeletions": 1363,
+      "languages": {
+        "html": 1981,
+        "svg": 646,
+        "d2": 381,
+        "typ": 331,
+        "md": 69,
+        "js": 37,
+        "json": 19
+      },
+      "commitsByDate": {
+        "2026-02-07": 8,
+        "2026-02-08": 8,
+        "2026-02-14": 9,
+        "2026-02-15": 2,
+        "2026-02-25": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-22": 3,
+        "2026-03-23": 5,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "mijia_monitor",
+      "github": "arnoutzw/mijia_monitor",
+      "branch": "main",
+      "commits": 38,
+      "linesOfCode": 6406,
+      "filesTracked": 21,
+      "firstCommit": "2026-02-19T07:28:59+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 125938,
+      "totalDeletions": 103573,
+      "languages": {
+        "html": 4014,
+        "svg": 904,
+        "md": 632,
+        "d2": 468,
+        "typ": 313,
+        "js": 41,
+        "json": 24,
+        "other": 10
+      },
+      "commitsByDate": {
+        "2026-02-19": 22,
+        "2026-02-20": 3,
+        "2026-02-22": 6,
+        "2026-03-17": 1,
+        "2026-03-22": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "label-designer-app",
+      "github": "arnoutzw/label-designer-app",
+      "branch": "main",
+      "commits": 37,
+      "linesOfCode": 5348,
+      "filesTracked": 14,
+      "firstCommit": "2026-02-07T12:58:32+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 24241,
+      "totalDeletions": 746,
+      "languages": {
+        "html": 3898,
+        "d2": 450,
+        "typ": 428,
+        "svg": 377,
+        "md": 138,
+        "js": 38,
+        "json": 19
+      },
+      "commitsByDate": {
+        "2026-02-07": 2,
+        "2026-02-08": 1,
+        "2026-02-14": 1,
+        "2026-02-22": 3,
+        "2026-03-17": 21,
+        "2026-03-18": 4,
+        "2026-03-19": 1,
+        "2026-03-22": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "datasheet-search-app",
+      "github": "arnoutzw/datasheet-search-app",
+      "branch": "main",
+      "commits": 28,
+      "linesOfCode": 4206,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-07T15:21:14+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 36882,
+      "totalDeletions": 3000,
+      "languages": {
+        "html": 2199,
+        "svg": 1032,
+        "d2": 475,
+        "typ": 386,
+        "md": 114
+      },
+      "commitsByDate": {
+        "2026-02-07": 1,
+        "2026-02-08": 8,
+        "2026-02-09": 5,
+        "2026-02-22": 3,
+        "2026-02-24": 3,
+        "2026-03-14": 2,
+        "2026-03-18": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "woodcut-optimizer",
+      "github": "arnoutzw/woodcut-optimizer",
+      "branch": "main",
+      "commits": 27,
+      "linesOfCode": 4341,
+      "filesTracked": 14,
+      "firstCommit": "2026-02-08T10:36:57+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 26524,
+      "totalDeletions": 1557,
+      "languages": {
+        "html": 2655,
+        "svg": 637,
+        "typ": 479,
+        "d2": 430,
+        "md": 140
+      },
+      "commitsByDate": {
+        "2026-02-08": 14,
+        "2026-02-14": 2,
+        "2026-02-22": 3,
+        "2026-02-23": 1,
+        "2026-03-14": 2,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "jk-bms-app",
+      "github": "arnoutzw/jk-bms-app",
+      "branch": "main",
+      "commits": 25,
+      "linesOfCode": 5925,
+      "filesTracked": 21,
+      "firstCommit": "2026-02-07T11:42:46+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 30562,
+      "totalDeletions": 1230,
+      "languages": {
+        "html": 3213,
+        "md": 1073,
+        "svg": 831,
+        "typ": 398,
+        "d2": 369,
+        "js": 24,
+        "json": 17
+      },
+      "commitsByDate": {
+        "2026-02-07": 13,
+        "2026-02-08": 1,
+        "2026-02-22": 3,
+        "2026-02-24": 3,
+        "2026-03-14": 2,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "mindforge",
+      "github": "arnoutzw/mindforge",
+      "branch": "main",
+      "commits": 24,
+      "linesOfCode": 3869,
+      "filesTracked": 12,
+      "firstCommit": "2026-02-24T01:24:13+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 22582,
+      "totalDeletions": 751,
+      "languages": {
+        "html": 2491,
+        "svg": 634,
+        "d2": 398,
+        "typ": 346
+      },
+      "commitsByDate": {
+        "2026-02-24": 3,
+        "2026-02-25": 2,
+        "2026-03-13": 9,
+        "2026-03-14": 3,
+        "2026-03-21": 4,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "filter-design-studio-app",
+      "github": "arnoutzw/filter-design-studio-app",
+      "branch": "main",
+      "commits": 23,
+      "linesOfCode": 10392,
+      "filesTracked": 19,
+      "firstCommit": "2026-02-07T15:17:23+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 24627,
+      "totalDeletions": 2694,
+      "languages": {
+        "html": 9091,
+        "d2": 384,
+        "svg": 362,
+        "typ": 319,
+        "md": 115,
+        "js": 75,
+        "json": 46
+      },
+      "commitsByDate": {
+        "2026-02-07": 5,
+        "2026-02-08": 2,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-22": 4,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "kinematics-studio-app",
+      "github": "arnoutzw/kinematics-studio-app",
+      "branch": "main",
+      "commits": 22,
+      "linesOfCode": 3439,
+      "filesTracked": 20,
+      "firstCommit": "2026-02-08T06:13:41+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 24445,
+      "totalDeletions": 730,
+      "languages": {
+        "html": 1294,
+        "svg": 694,
+        "d2": 456,
+        "js": 435,
+        "typ": 364,
+        "md": 182,
+        "json": 14
+      },
+      "commitsByDate": {
+        "2026-02-08": 7,
+        "2026-02-10": 2,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-02-25": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "engineering-calcs-app",
+      "github": "arnoutzw/engineering-calcs-app",
+      "branch": "main",
+      "commits": 21,
+      "linesOfCode": 5271,
+      "filesTracked": 22,
+      "firstCommit": "2026-02-07T12:52:34+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 20393,
+      "totalDeletions": 1111,
+      "languages": {
+        "html": 3744,
+        "d2": 412,
+        "typ": 361,
+        "md": 341,
+        "svg": 272,
+        "json": 74,
+        "js": 67
+      },
+      "commitsByDate": {
+        "2026-02-07": 1,
+        "2026-02-08": 3,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-19": 1,
+        "2026-03-22": 4,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "serial-app",
+      "github": "arnoutzw/serial-app",
+      "branch": "main",
+      "commits": 21,
+      "linesOfCode": 4629,
+      "filesTracked": 20,
+      "firstCommit": "2026-02-07T16:36:19+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 24867,
+      "totalDeletions": 1871,
+      "languages": {
+        "html": 2883,
+        "svg": 821,
+        "typ": 391,
+        "d2": 335,
+        "md": 117,
+        "js": 57,
+        "json": 25
+      },
+      "commitsByDate": {
+        "2026-02-07": 1,
+        "2026-02-08": 4,
+        "2026-02-22": 3,
+        "2026-02-24": 3,
+        "2026-02-25": 2,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "g-code-viewer",
+      "github": "arnoutzw/g-code-viewer",
+      "branch": "main",
+      "commits": 20,
+      "linesOfCode": 3315,
+      "filesTracked": 14,
+      "firstCommit": "2026-02-08T10:01:58+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 23592,
+      "totalDeletions": 547,
+      "languages": {
+        "html": 1754,
+        "svg": 629,
+        "typ": 417,
+        "d2": 404,
+        "md": 111
+      },
+      "commitsByDate": {
+        "2026-02-08": 3,
+        "2026-02-14": 6,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-03-14": 2,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "mech-fea-app",
+      "github": "arnoutzw/mech-fea-app",
+      "branch": "main",
+      "commits": 20,
+      "linesOfCode": 3580,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-08T07:18:25+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 23983,
+      "totalDeletions": 2733,
+      "languages": {
+        "html": 1999,
+        "svg": 656,
+        "d2": 441,
+        "typ": 297,
+        "md": 129,
+        "js": 39,
+        "json": 19
+      },
+      "commitsByDate": {
+        "2026-02-08": 5,
+        "2026-02-22": 5,
+        "2026-02-24": 1,
+        "2026-02-25": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "bsi-mcp-server",
+      "github": "arnoutzw/bsi-mcp-server",
+      "branch": "main",
+      "commits": 16,
+      "linesOfCode": 7719,
+      "filesTracked": 30,
+      "firstCommit": "2026-03-13T02:44:04+01:00",
+      "lastCommit": "2026-03-23T23:34:04+01:00",
+      "totalAdditions": 25920,
+      "totalDeletions": 672,
+      "languages": {
+        "json": 3360,
+        "js": 3013,
+        "d2": 496,
+        "typ": 471,
+        "svg": 375,
+        "other": 4
+      },
+      "commitsByDate": {
+        "2026-03-13": 5,
+        "2026-03-14": 2,
+        "2026-03-16": 1,
+        "2026-03-18": 1,
+        "2026-03-23": 7
+      }
+    },
+    {
+      "name": "forgeboard-android",
+      "github": "arnoutzw/forgeboard-android",
+      "branch": "main",
+      "commits": 15,
+      "linesOfCode": 10773,
+      "filesTracked": 85,
+      "firstCommit": "2026-02-27T05:08:52+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 30090,
+      "totalDeletions": 898,
+      "languages": {
+        "kt": 7955,
+        "d2": 762,
+        "svg": 523,
+        "typ": 394,
+        "jar": 328,
+        "kts": 281,
+        "other": 269,
+        "toml": 99,
+        "bat": 93,
+        "xml": 42,
+        "pro": 17,
+        "properties": 10
+      },
+      "commitsByDate": {
+        "2026-02-27": 12,
+        "2026-02-28": 2,
+        "2026-03-23": 3,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "bsi-test-dashboard",
+      "github": "arnoutzw/bsi-test-dashboard",
+      "branch": "main",
+      "commits": 14,
+      "linesOfCode": 3650,
+      "filesTracked": 18,
+      "firstCommit": "2026-03-18T20:13:59+01:00",
+      "lastCommit": "2026-03-24T03:53:18+01:00",
+      "totalAdditions": 20232,
+      "totalDeletions": 922,
+      "languages": {
+        "html": 2000,
+        "d2": 594,
+        "js": 329,
+        "typ": 319,
+        "svg": 300,
+        "sh": 101,
+        "toml": 7,
+        "other": 0
+      },
+      "commitsByDate": {
+        "2026-03-18": 6,
+        "2026-03-19": 3,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "magfield-app",
+      "github": "arnoutzw/magfield-app",
+      "branch": "main",
+      "commits": 14,
+      "linesOfCode": 2350,
+      "filesTracked": 16,
+      "firstCommit": "2026-02-08T08:40:56+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 19312,
+      "totalDeletions": 1362,
+      "languages": {
+        "html": 897,
+        "svg": 630,
+        "d2": 381,
+        "typ": 269,
+        "md": 120,
+        "js": 35,
+        "json": 18
+      },
+      "commitsByDate": {
+        "2026-02-08": 2,
+        "2026-02-22": 3,
+        "2026-02-24": 1,
+        "2026-03-14": 2,
+        "2026-03-17": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "pq-bms-app",
+      "github": "arnoutzw/pq-bms-app",
+      "branch": "main",
+      "commits": 13,
+      "linesOfCode": 3411,
+      "filesTracked": 20,
+      "firstCommit": "2026-02-07T12:51:14+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 19318,
+      "totalDeletions": 368,
+      "languages": {
+        "html": 1658,
+        "svg": 855,
+        "d2": 376,
+        "typ": 326,
+        "md": 136,
+        "js": 31,
+        "json": 29
+      },
+      "commitsByDate": {
+        "2026-02-07": 1,
+        "2026-02-08": 1,
+        "2026-02-22": 3,
+        "2026-02-24": 3,
+        "2026-03-17": 1,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    },
+    {
+      "name": "vibration_mode_visualizer",
+      "github": "arnoutzw/vibration_mode_visualizer",
+      "branch": "main",
+      "commits": 12,
+      "linesOfCode": 3462,
+      "filesTracked": 13,
+      "firstCommit": "2026-02-08T09:58:45+01:00",
+      "lastCommit": "2026-03-24T03:53:19+01:00",
+      "totalAdditions": 26284,
+      "totalDeletions": 532,
+      "languages": {
+        "html": 1808,
+        "svg": 694,
+        "d2": 498,
+        "typ": 401,
+        "md": 61
+      },
+      "commitsByDate": {
+        "2026-02-08": 3,
+        "2026-02-22": 2,
+        "2026-03-14": 2,
+        "2026-03-23": 4,
+        "2026-03-24": 1
+      }
+    }
+  ],
+  "activity": {
+    "commitsByDate": {
+      "2026-01-31": 10,
+      "2026-02-01": 104,
+      "2026-02-05": 28,
+      "2026-02-06": 88,
+      "2026-02-07": 111,
+      "2026-02-08": 144,
+      "2026-02-09": 95,
+      "2026-02-10": 17,
+      "2026-02-11": 25,
+      "2026-02-12": 11,
+      "2026-02-13": 113,
+      "2026-02-14": 94,
+      "2026-02-15": 93,
+      "2026-02-16": 165,
+      "2026-02-17": 163,
+      "2026-02-18": 66,
+      "2026-02-19": 25,
+      "2026-02-20": 3,
+      "2026-02-21": 1,
+      "2026-02-22": 240,
+      "2026-02-23": 107,
+      "2026-02-24": 108,
+      "2026-02-25": 38,
+      "2026-02-26": 32,
+      "2026-02-27": 27,
+      "2026-02-28": 2,
+      "2026-03-11": 1,
+      "2026-03-12": 54,
+      "2026-03-13": 32,
+      "2026-03-14": 103,
+      "2026-03-15": 71,
+      "2026-03-16": 11,
+      "2026-03-17": 63,
+      "2026-03-18": 42,
+      "2026-03-19": 19,
+      "2026-03-20": 10,
+      "2026-03-21": 8,
+      "2026-03-22": 138,
+      "2026-03-23": 149,
+      "2026-03-24": 31
+    },
+    "commitsByWeek": {
+      "2026-W05": 114,
+      "2026-W06": 371,
+      "2026-W07": 448,
+      "2026-W08": 663,
+      "2026-W09": 314,
+      "2026-W11": 261,
+      "2026-W12": 291,
+      "2026-W13": 180
+    },
+    "commitsByMonth": {
+      "2026-01": 10,
+      "2026-02": 1900,
+      "2026-03": 732
+    },
+    "commitsByHour": {
+      "0": 92,
+      "1": 86,
+      "2": 57,
+      "3": 54,
+      "4": 100,
+      "5": 162,
+      "6": 228,
+      "7": 233,
+      "8": 165,
+      "9": 109,
+      "10": 148,
+      "11": 111,
+      "12": 89,
+      "13": 66,
+      "14": 70,
+      "15": 79,
+      "16": 75,
+      "17": 65,
+      "18": 87,
+      "19": 144,
+      "20": 115,
+      "21": 112,
+      "22": 107,
+      "23": 88
+    },
+    "commitsByDayOfWeek": {
+      "Monday": 527,
+      "Tuesday": 382,
+      "Wednesday": 172,
+      "Thursday": 169,
+      "Friday": 273,
+      "Saturday": 329,
+      "Sunday": 790
+    }
+  },
+  "languages": {
+    "html": 119719,
+    "d2": 29392,
+    "svg": 27326,
+    "dxf": 20526,
+    "typ": 20480,
+    "js": 12237,
+    "md": 11028,
+    "json": 8092,
+    "kt": 7955,
+    "sh": 873,
+    "whl": 646,
+    "csv": 471,
+    "stl": 463,
+    "xml": 443,
+    "other": 371,
+    "jar": 328,
+    "kts": 281,
+    "rules": 155,
+    "toml": 106,
+    "bat": 93,
+    "pro": 17,
+    "properties": 10,
+    "txt": 6
+  },
+  "releases": [
+    {
+      "date": "2026-03-21",
+      "version": "1.2.14",
+      "commit": "886ac19",
+      "repo": "mindforge",
+      "description": "Add .mmap import, fishbone diagrams, .mindforge format, overlap resolution"
+    },
+    {
+      "date": "2026-03-21",
+      "version": "1.2.14",
+      "commit": "94614bf",
+      "repo": "home",
+      "description": "Add coffee banner admin toggle, SSO-gate app navigation"
+    },
+    {
+      "date": "2026-03-20",
+      "version": "1.2.13",
+      "commit": "083c20b",
+      "repo": "shop",
+      "description": "Add product review system"
+    },
+    {
+      "date": "2026-03-20",
+      "version": "1.2.13",
+      "commit": "a6a9005",
+      "repo": "home",
+      "description": "Add review Cloud Functions and Firestore rules"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "6834806",
+      "repo": "",
+      "description": "Make voice agent an opt-in preference for SSO users"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "c0c2a23",
+      "repo": "",
+      "description": "Fix Cloudflare Pages deployment (splash screen stuck on black)"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "6df8a3d",
+      "repo": "",
+      "description": "Remove vertical ad columns, use full-width content layout"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "ce4c549",
+      "repo": "",
+      "description": "Hide PWA download buttons for non-authenticated users"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "704703d",
+      "repo": "",
+      "description": "Add About page with engineering background"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "8b886bf",
+      "repo": "",
+      "description": "Professionalize branding and metadata"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "f4fb5c0",
+      "repo": "",
+      "description": "Add engineering blog with tutorial articles"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "dcc52a0",
+      "repo": "",
+      "description": "Add ad banners, SSO-gated PWA install, and structured data"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "9f90208",
+      "repo": "",
+      "description": "Add PWA install buttons on app cards"
+    },
+    {
+      "date": "2026-02-22",
+      "version": null,
+      "commit": "3c88cef",
+      "repo": "",
+      "description": "Add Chrome recommendation banner for non-Chrome browsers"
+    },
+    {
+      "date": "2026-02-21",
+      "version": null,
+      "commit": "d831e55",
+      "repo": "",
+      "description": "Migrate apps from GitHub Pages to Cloudflare Pages"
+    },
+    {
+      "date": "2026-02-19",
+      "version": null,
+      "commit": "8d5cc74",
+      "repo": "",
+      "description": "Fix Bluetooth permissions for embedded BMS apps"
+    },
+    {
+      "date": "2026-02-17",
+      "version": null,
+      "commit": "c33eec2",
+      "repo": "",
+      "description": "Send projects registry to child iframes via postMessage"
+    },
+    {
+      "date": "2026-02-16",
+      "version": null,
+      "commit": "d32ae10",
+      "repo": "",
+      "description": "Rename ERP to ForgeERP, ALM to ALM Pro, Requirements to ReqForge"
+    },
+    {
+      "date": "2026-02-16",
+      "version": null,
+      "commit": "0cb066b",
+      "repo": "",
+      "description": "Add path-based SPA routing with SEO metadata and sitemaps"
+    },
+    {
+      "date": "2026-02-16",
+      "version": null,
+      "commit": "ff68d09",
+      "repo": "",
+      "description": "Add Firestore data management to Preferences modal"
+    },
+    {
+      "date": "2026-02-16",
+      "version": null,
+      "commit": "4634062",
+      "repo": "",
+      "description": "Add mintCustomToken Cloud Function for child iframe SSO"
+    },
+    {
+      "date": "2026-02-16",
+      "version": null,
+      "commit": "2d2e5b5",
+      "repo": "",
+      "description": "Add Firestore security rules for all collections"
+    },
+    {
+      "date": "2026-02-15",
+      "version": null,
+      "commit": "a1e44c8",
+      "repo": "",
+      "description": "Add ElevenLabs conversational AI widget"
+    },
+    {
+      "date": "2026-02-14",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Neural Terminal (AI Chat Hub) to Software discipline"
+    },
+    {
+      "date": "2026-02-14",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add VS Code (vscode.dev) to Software discipline"
+    },
+    {
+      "date": "2026-02-13",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Firebase SSO authentication with Google sign-in for all PWAs"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Scrum Board under new Planning discipline"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Woodcut Optimizer to Fabrication discipline"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Vibration Modes, Protocol Decoder and G-code Viewer"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Suspension Viz to Mechanical discipline"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Magnetic Fields to Physics and Robot Arm Studio as Kinematics alternative"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add FEA Studio to Mechanical discipline"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Consolidate Projects, Forks, Starred into GitHub dropdown"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add 3D Model Studio to Fabrication discipline"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Restructure navigation by engineering discipline with dropdown menus"
+    },
+    {
+      "date": "2026-02-08",
+      "version": null,
+      "commit": "HEAD",
+      "repo": "",
+      "description": "Add Heat Calculator and Kinematics Studio to integrated apps"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "005d933",
+      "repo": "",
+      "description": "Restyle Engineering Calculators to match portfolio's dark zinc/amber theme"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "e6a46b3",
+      "repo": "",
+      "description": "Add Engineering Calculators to main page integrated apps"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "1a93eaf",
+      "repo": "",
+      "description": "Update print label CSS to specify 40x30mm label size"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "389d9db",
+      "repo": "",
+      "description": "Add preferences menu with tab visibility toggles when logged in"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "4fa4c57",
+      "repo": "",
+      "description": "Fix stuck sliders in Analog Filter Designer with log-mapped ranges"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "a96f5af",
+      "repo": "",
+      "description": "Add H(s) transfer function as design input to both filter designers"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "0496950",
+      "repo": "",
+      "description": "Update documentation and screenshots for renamed apps"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "4cc55c2",
+      "repo": "",
+      "description": "Rename apps and add transfer function displays"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "1cfce74",
+      "repo": "",
+      "description": "Refactor printLabel() to use same render output as exportPNG()"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "6081109",
+      "repo": "",
+      "description": "Fix RLC Calculator layout to match Filter Designer scrolling"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "d78506e",
+      "repo": "",
+      "description": "Make README.md the default opening item in project modal"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "84ddcde",
+      "repo": "",
+      "description": "Fix label designer export/print alignment to match design canvas"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "2a775d6",
+      "repo": "",
+      "description": "Update documentation and add screenshots for new apps"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "389521e",
+      "repo": "",
+      "description": "Add discrete biquad filter designer as new tab"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "615dc06",
+      "repo": "",
+      "description": "Restyle RLC calculator to match main portfolio theme"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "b4e75b9",
+      "repo": "",
+      "description": "Add RLC Calculator as integrated app tab"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "c17aeac",
+      "repo": "",
+      "description": "Fix silent barcode failure on inventory import in label designer"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "a1bd258",
+      "repo": "",
+      "description": "Collapse nav tabs into hamburger menu on mobile/tablet"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "b011a43",
+      "repo": "",
+      "description": "Add TrustedParts API as 3rd search mode in datasheet tab"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "0e58754",
+      "repo": "",
+      "description": "Encrypt NEXAR credentials with admin auth via AES-256-GCM"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "df1ff64",
+      "repo": "",
+      "description": "Add NEXAR API search mode to datasheet search"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "3e41d2d",
+      "repo": "",
+      "description": "Update README and add SVG screenshots for all apps"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "922db65",
+      "repo": "",
+      "description": "Rename Projects tab to Original Projects"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "faa501d",
+      "repo": "",
+      "description": "Add datasheet search and 3D model library tabs"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "937938d",
+      "repo": "",
+      "description": "Add camera-based resistor color band scanner"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "33b0e4f",
+      "repo": "",
+      "description": "Add resistor color code generator as integrated app tab"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "12609cf",
+      "repo": "",
+      "description": "Add basic shapes feature with resize support to label designer"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "3b7fa18",
+      "repo": "",
+      "description": "Fix inventory import: always write localStorage in lab-inventory"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "95b0b40",
+      "repo": "",
+      "description": "Remove built-in label maker from lab-inventory app"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "8f77bf7",
+      "repo": "",
+      "description": "Move lab-inventory auth to main page admin login"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "fcb512c",
+      "repo": "",
+      "description": "Fix inventory loading: try localStorage first, open IndexedDB without version"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "bd47ff7",
+      "repo": "",
+      "description": "Add print label button with custom page size matching canvas"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "2b6a4dd",
+      "repo": "",
+      "description": "Add lab inventory import feature to label designer"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "944db32",
+      "repo": "",
+      "description": "Add Falstad Circuit Simulator as fullscreen app tab"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "7b2dfb3",
+      "repo": "",
+      "description": "Make Lab Inventory and Ray Optics render fullscreen"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "57da581",
+      "repo": "",
+      "description": "Make label designer embed fullscreen, hiding chrome and padding"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "ae64591",
+      "repo": "",
+      "description": "Add Ray Optics simulator as an external app tab"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "ddc4ff7",
+      "repo": "",
+      "description": "Add Label Designer as integrated app tab in portfolio"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "92c8920",
+      "repo": "",
+      "description": "Add code view with syntax highlighting to project modal"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "18c665c",
+      "repo": "",
+      "description": "Collapse folder tree by default in document reader"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "b977f60",
+      "repo": "",
+      "description": "Replace flat file list with collapsible folder tree in doc reader"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "7b48e67",
+      "repo": "",
+      "description": "Fix emoji rendering in markdown reader"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "5ac6810",
+      "repo": "",
+      "description": "Add about section with build info and pre-commit hook"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "35ebc6d",
+      "repo": "",
+      "description": "Exclude pages repo from portfolio by default"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "609f900",
+      "repo": "",
+      "description": "Add admin login interface with repo hide/unhide functionality"
+    },
+    {
+      "date": "2026-02-06",
+      "version": null,
+      "commit": "dbd3440",
+      "repo": "",
+      "description": "Add separate Forked Projects tab next to Projects tab"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "51cbdc9",
+      "repo": "",
+      "description": "Add login screen to protect lab inventory access"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "9540075",
+      "repo": "",
+      "description": "Restyle Lab Inventory to match Maker Portfolio dark/amber theme"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "0b05ba1",
+      "repo": "",
+      "description": "Add fork filter dropdown to portfolio page"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "e42ec29",
+      "repo": "",
+      "description": "Fix markdown rendering for marked.js v12+ API changes"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "689e11d",
+      "repo": "",
+      "description": "Fix barcode rendering in Label Maker"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "4b3f2d6",
+      "repo": "",
+      "description": "Increase MAX_REPOS to 100 to show all repositories"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "19bd95b",
+      "repo": "",
+      "description": "Show forked repos in portfolio"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "56e5ccd",
+      "repo": "",
+      "description": "Rename portfolio.html to index.html"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "6ca4718",
+      "repo": "",
+      "description": "Clean up repo to keep only portfolio.html and its dependencies"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "c5afde6",
+      "repo": "",
+      "description": "Add pre-commit hook for auto version updates"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "77c9f26",
+      "repo": "",
+      "description": "Fix barcode rendering in Label Maker"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "717ed6b",
+      "repo": "",
+      "description": "Add inventory item selector to Label Maker"
+    },
+    {
+      "date": "2026-02-05",
+      "version": null,
+      "commit": "c2d0016",
+      "repo": "",
+      "description": "Add Easy Label Maker as a new page"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "93f557e",
+      "repo": "",
+      "description": "Add multiple CORS proxy fallbacks for image download"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "a603da2",
+      "repo": "",
+      "description": "Fix CORS issues when downloading product images"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "0416dc7",
+      "repo": "",
+      "description": "Fix barcode scanner crash and add more formats"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "4f464b2",
+      "repo": "",
+      "description": "Fix barcode scan handling - no more white screen"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "60ac2e1",
+      "repo": "",
+      "description": "Add download button to sync photo from product URL"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "5048a51",
+      "repo": "",
+      "description": "Rename storage blocks based on subcategories"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "edf772a",
+      "repo": "",
+      "description": "Add release history document with link in web interface"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "8a9899f",
+      "repo": "",
+      "description": "Replace version number with git hash and build date"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "836a1d2",
+      "repo": "",
+      "description": "Replace low stock warnings with project overallocation warnings"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "bcb1994",
+      "repo": "",
+      "description": "Add automatic version check with update banner"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "d8c5138",
+      "repo": "",
+      "description": "Update scanner for CODE128 barcode support"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "77b9824",
+      "repo": "",
+      "description": "Remove Boxes tab from lab inventory"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "36239b4",
+      "repo": "",
+      "description": "Add sync photos from product links feature"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "078e893",
+      "repo": "",
+      "description": "Update lab map to match physical layout"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "e05aecb",
+      "repo": "",
+      "description": "Add nested menus for Locaties view"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "6b6cc19",
+      "repo": "",
+      "description": "Sort boxes alphabetically by label"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "76635ed",
+      "repo": "",
+      "description": "Add missing JSON fields to GUI display and editing"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "cad748c",
+      "repo": "",
+      "description": "Switch from QR codes to CODE128 barcodes for label printing"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "b42af99",
+      "repo": "",
+      "description": "Change batch print to use separate pages per label"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "e4b1be2",
+      "repo": "",
+      "description": "Update lab map to show dynamic locations from Locaties tab"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "2c3aea7",
+      "repo": "",
+      "description": "Fix QR code generation - generate directly in LabelImage"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "4b2aad8",
+      "repo": "",
+      "description": "Remove PDF generation, use canvas images for all labels"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "39aaa0e",
+      "repo": "",
+      "description": "Add force update button in About section"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "be8ee7d",
+      "repo": "",
+      "description": "Switch single label printing to canvas images, add About section"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "f53369e",
+      "repo": "",
+      "description": "Update all print functions to use PDF generation"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "9c64a7f",
+      "repo": "",
+      "description": "Fix QR code printing - generate reliably before print"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "a6a5da5",
+      "repo": "",
+      "description": "Add Locaties (shelves/drawers) view with collapsible boxes"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "2c52abf",
+      "repo": "",
+      "description": "Improve project assignment UI with -/+ quantity buttons"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "1111e41",
+      "repo": "",
+      "description": "Add interactive lab map view"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "3e686f7",
+      "repo": "",
+      "description": "Fix dark mode text contrast for readability"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "1d7d111",
+      "repo": "",
+      "description": "Add dropdown for existing projects in ItemModal"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "ed50ea1",
+      "repo": "",
+      "description": "Add value field and projects/BoM system"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "2cec0ff",
+      "repo": "",
+      "description": "Add batch delete for filtered items"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "87894e7",
+      "repo": "",
+      "description": "Add dark mode theme and Material Design icons"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "cd05eca",
+      "repo": "",
+      "description": "Add OWASP security improvements"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "55c2a76",
+      "repo": "",
+      "description": "Add ZIP export/import with photos"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "12d7fe5",
+      "repo": "",
+      "description": "Add auto-update functionality to service worker"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "e74f929",
+      "repo": "",
+      "description": "Add QR code display for item 12NC codes"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "66390e9",
+      "repo": "",
+      "description": "Add Philips 12NC identification codes to items"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "0258d02",
+      "repo": "",
+      "description": "Add IndexedDB storage with photo support"
+    },
+    {
+      "date": "2026-02-01",
+      "version": null,
+      "commit": "7ca5282",
+      "repo": "",
+      "description": "Add QR code printing functionality via CUPS"
+    },
+    {
+      "date": "2026-01-31",
+      "version": null,
+      "commit": "9393842",
+      "repo": "",
+      "description": "Change box click to navigate to Items tab with filter"
+    },
+    {
+      "date": "2026-01-31",
+      "version": null,
+      "commit": "a21d399",
+      "repo": "",
+      "description": "Fix box click modal display and add storage box creation feature"
+    },
+    {
+      "date": "2026-01-31",
+      "version": null,
+      "commit": "27c6221",
+      "repo": "",
+      "description": "Initial upload"
+    }
+  ]
+}
